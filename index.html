@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Britt Deming — HR Technology & Total Rewards</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Outfit:wght@200;300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg:       #0A090E;
+      --surface:  #111018;
+      --surface2: #18161F;
+      --border:   rgba(255,255,255,0.07);
+      --text:     #F2EDE4;
+      --muted:    rgba(242,237,228,0.45);
+      --gold:     #D4A843;
+      --gold2:    #F0C96A;
+      --gold-dim: rgba(212,168,67,0.12);
+      --teal:     #4ECDC4;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Outfit', sans-serif;
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+      opacity: 0.025;
+      pointer-events: none;
+      z-index: 1000;
+    }
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 500;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.5rem 4rem;
+      background: rgba(10,9,14,0.85);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 400; letter-spacing: 0.06em; color: var(--text); text-decoration: none; }
+    .nav-logo span { color: var(--gold); }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; align-items: center; }
+    .nav-links a { font-size: 0.72rem; font-weight: 400; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-cta { padding: 0.55rem 1.4rem !important; border: 1px solid var(--gold); color: var(--gold) !important; border-radius: 2px; transition: all 0.25s !important; }
+    .nav-cta:hover { background: var(--gold) !important; color: var(--bg) !important; }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh; display: flex; flex-direction: column; justify-content: center;
+      padding: 10rem 4rem 6rem; position: relative; overflow: hidden;
+    }
+    .orb { position: absolute; border-radius: 50%; filter: blur(80px); pointer-events: none; animation: drift 12s ease-in-out infinite alternate; }
+    .orb-1 { width: 600px; height: 600px; background: radial-gradient(circle, rgba(212,168,67,0.18) 0%, transparent 65%); top: -200px; right: -100px; animation-delay: 0s; }
+    .orb-2 { width: 400px; height: 400px; background: radial-gradient(circle, rgba(78,205,196,0.1) 0%, transparent 65%); bottom: 0; left: -100px; animation-delay: -5s; }
+    .orb-3 { width: 300px; height: 300px; background: radial-gradient(circle, rgba(212,168,67,0.08) 0%, transparent 65%); top: 50%; left: 40%; animation-delay: -8s; }
+    @keyframes drift { from { transform: translate(0,0) scale(1); } to { transform: translate(30px,40px) scale(1.05); } }
+    .hero-inner { max-width: 1300px; margin: 0 auto; width: 100%; position: relative; z-index: 2; }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 0.75rem;
+      font-size: 0.7rem; font-weight: 400; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold);
+      margin-bottom: 2rem; opacity: 0; animation: fadeUp 0.7s 0.2s forwards;
+    }
+    .eyebrow-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100% { opacity:1; transform:scale(1); } 50% { opacity:0.4; transform:scale(0.7); } }
+    .hero-name {
+      font-family: 'Playfair Display', serif; font-size: clamp(5rem, 11vw, 11rem);
+      font-weight: 900; line-height: 0.88; letter-spacing: -0.03em; color: var(--text);
+      margin-bottom: 0.1em; opacity: 0; animation: fadeUp 0.9s 0.3s forwards;
+    }
+    .hero-name-line2 {
+      font-family: 'Playfair Display', serif; font-size: clamp(5rem, 11vw, 11rem);
+      font-weight: 400; font-style: italic; line-height: 0.88; letter-spacing: -0.03em;
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold2) 50%, var(--teal) 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+      margin-bottom: 2.5rem; opacity: 0; animation: fadeUp 0.9s 0.45s forwards;
+    }
+    .hero-bottom { display: flex; align-items: flex-end; justify-content: space-between; gap: 2rem; flex-wrap: wrap; opacity: 0; animation: fadeUp 0.9s 0.6s forwards; }
+    .hero-tagline { max-width: 480px; font-size: 1rem; font-weight: 300; color: var(--muted); line-height: 1.85; }
+    .hero-tagline strong { color: var(--text); font-weight: 400; }
+    .hero-actions { display: flex; flex-direction: column; gap: 1rem; align-items: flex-end; }
+    .btn { display: inline-block; padding: 1rem 2.25rem; font-family: 'Outfit', sans-serif; font-size: 0.75rem; font-weight: 400; letter-spacing: 0.15em; text-transform: uppercase; text-decoration: none; border-radius: 2px; transition: all 0.3s; cursor: pointer; white-space: nowrap; }
+    .btn-gold { background: var(--gold); color: var(--bg); border: 1.5px solid var(--gold); }
+    .btn-gold:hover { background: var(--gold2); border-color: var(--gold2); transform: translateY(-2px); box-shadow: 0 12px 40px rgba(212,168,67,0.3); }
+    .btn-outline { background: transparent; color: var(--text); border: 1.5px solid var(--border); }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+
+    /* MARQUEE */
+    .marquee-section { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 1.25rem 0; overflow: hidden; background: var(--surface); }
+    .marquee-track { display: flex; gap: 3rem; animation: marquee 22s linear infinite; white-space: nowrap; }
+    .marquee-item { display: flex; align-items: center; gap: 1rem; font-size: 0.7rem; font-weight: 400; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); flex-shrink: 0; }
+    .marquee-item span { color: var(--gold); font-size: 1.2rem; line-height: 1; }
+    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    /* SECTION COMMONS */
+    section { position: relative; }
+    .section-inner { max-width: 1300px; margin: 0 auto; padding: 7rem 4rem; }
+    .label { display: inline-flex; align-items: center; gap: 0.6rem; font-size: 0.68rem; font-weight: 400; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.25rem; }
+    .label::before { content: ''; display: block; width: 20px; height: 1px; background: var(--gold); }
+    h2.section-title { font-family: 'Playfair Display', serif; font-size: clamp(2.75rem, 5vw, 4.5rem); font-weight: 700; line-height: 1.05; letter-spacing: -0.02em; color: var(--text); margin-bottom: 3.5rem; }
+    h2.section-title em { font-style: italic; font-weight: 400; color: var(--gold); }
+
+    /* ABOUT */
+    .about-section { background: var(--surface); }
+    .about-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 7rem; align-items: start; }
+    .about-body p { font-size: 1rem; color: var(--muted); margin-bottom: 1.25rem; line-height: 1.9; }
+    .about-body p strong { color: var(--text); font-weight: 400; }
+    .resume-link { display: inline-flex; align-items: center; gap: 0.6rem; margin-top: 1.5rem; font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); text-decoration: none; border-bottom: 1px solid rgba(212,168,67,0.3); padding-bottom: 0.2rem; transition: all 0.2s; }
+    .resume-link:hover { border-color: var(--gold); gap: 0.9rem; }
+    .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5px; background: var(--border); }
+    .stat-box { background: var(--bg); padding: 2rem 1.75rem; transition: background 0.3s; }
+    .stat-box:hover { background: var(--surface2); }
+    .stat-num { font-family: 'Playfair Display', serif; font-size: 3.25rem; font-weight: 700; line-height: 1; color: var(--text); margin-bottom: 0.4rem; }
+    .stat-num sup { font-size: 1.5rem; color: var(--gold); vertical-align: super; }
+    .stat-desc { font-size: 0.75rem; font-weight: 300; color: var(--muted); line-height: 1.5; }
+
+    /* EXPERTISE */
+    .expertise-section { background: var(--bg); }
+    .expertise-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5px; background: var(--border); }
+    .ex-card { background: var(--surface); padding: 2.75rem 2.5rem; position: relative; overflow: hidden; transition: background 0.35s; }
+    .ex-card::before { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, var(--gold-dim) 0%, transparent 60%); opacity: 0; transition: opacity 0.35s; }
+    .ex-card:hover { background: var(--surface2); }
+    .ex-card:hover::before { opacity: 1; }
+    .ex-num { position: absolute; top: 1.5rem; right: 2rem; font-family: 'Playfair Display', serif; font-size: 4.5rem; font-weight: 900; color: var(--text); opacity: 0.04; line-height: 1; transition: opacity 0.35s; user-select: none; }
+    .ex-card:hover .ex-num { opacity: 0.12; }
+    .ex-icon { width: 40px; height: 40px; color: var(--gold); margin-bottom: 1.75rem; position: relative; z-index: 1; }
+    .ex-title { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 600; color: var(--text); margin-bottom: 0.85rem; line-height: 1.2; position: relative; z-index: 1; }
+    .ex-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.85; position: relative; z-index: 1; }
+    .ex-tags { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 1.5rem; position: relative; z-index: 1; }
+    .tag { font-size: 0.65rem; font-weight: 400; letter-spacing: 0.1em; padding: 0.28rem 0.65rem; border: 1px solid rgba(212,168,67,0.25); color: rgba(212,168,67,0.7); border-radius: 2px; }
+
+    /* EXPERIENCE */
+    .exp-section { background: var(--surface); }
+    .exp-layout { display: grid; grid-template-columns: 360px 1fr; gap: 6rem; align-items: start; }
+    .exp-sticky { position: sticky; top: 8rem; }
+    .exp-list { display: flex; flex-direction: column; }
+    .exp-row { padding: 2.5rem 0; border-bottom: 1px solid var(--border); display: grid; grid-template-columns: 130px 1fr; gap: 2rem; }
+    .exp-row:first-child { padding-top: 0; }
+    .exp-row:last-child { border-bottom: none; }
+    .exp-year { font-size: 0.72rem; font-weight: 400; letter-spacing: 0.1em; color: var(--muted); padding-top: 0.3rem; }
+    .exp-role-name { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 600; color: var(--text); margin-bottom: 0.2rem; line-height: 1.25; }
+    .exp-company-name { font-size: 0.72rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.85rem; }
+    .exp-detail { font-size: 0.86rem; color: var(--muted); line-height: 1.85; }
+
+    /* CONSULTING */
+    .consulting-section { background: var(--bg); }
+    .consult-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5px; background: var(--border); margin-top: 1rem; }
+    .consult-card { background: var(--surface); padding: 2.75rem 2.5rem; border-top: 3px solid transparent; transition: all 0.3s; }
+    .consult-card:hover { background: var(--surface2); border-top-color: var(--gold); }
+    .consult-title { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 600; color: var(--text); margin-bottom: 0.4rem; }
+    .consult-price-label { font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 1.25rem; }
+    .consult-desc { font-size: 0.84rem; color: var(--muted); line-height: 1.85; }
+    .consult-list { list-style: none; margin-top: 1.25rem; }
+    .consult-list li { font-size: 0.8rem; color: var(--muted); padding: 0.4rem 0; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 0.6rem; }
+    .consult-list li::before { content: '→'; color: var(--gold); flex-shrink: 0; }
+
+    /* CONTACT */
+    .contact-section { background: var(--surface); overflow: hidden; position: relative; }
+    .contact-section::before { content: 'BRITT'; position: absolute; font-family: 'Playfair Display', serif; font-size: 22vw; font-weight: 900; color: rgba(255,255,255,0.015); bottom: -3vw; right: -2vw; line-height: 1; user-select: none; pointer-events: none; letter-spacing: -0.05em; }
+    .contact-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 7rem; align-items: center; }
+    .contact-heading { font-family: 'Playfair Display', serif; font-size: clamp(2.5rem, 4.5vw, 4rem); font-weight: 700; color: var(--text); line-height: 1.1; margin-bottom: 1.5rem; }
+    .contact-heading em { font-style: italic; color: var(--gold); }
+    .contact-sub { font-size: 0.95rem; color: var(--muted); line-height: 1.85; margin-bottom: 2.5rem; max-width: 400px; }
+    .contact-links { display: flex; flex-direction: column; }
+    .c-link { display: flex; align-items: center; justify-content: space-between; padding: 1.75rem 0; border-bottom: 1px solid var(--border); text-decoration: none; transition: all 0.25s; }
+    .c-link:first-child { border-top: 1px solid var(--border); }
+    .c-link:hover .c-link-value { color: var(--gold); }
+    .c-link:hover .c-arrow { transform: translate(4px,-4px); color: var(--gold); }
+    .c-link-left { display: flex; flex-direction: column; gap: 0.2rem; }
+    .c-link-label { font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+    .c-link-value { font-size: 1.05rem; font-weight: 300; color: var(--text); transition: color 0.25s; }
+    .c-arrow { color: var(--muted); transition: all 0.25s; font-size: 1.1rem; }
+
+    /* FOOTER */
+    footer { background: var(--bg); border-top: 1px solid var(--border); padding: 2rem 4rem; display: flex; justify-content: space-between; align-items: center; }
+    footer p { font-size: 0.72rem; color: rgba(242,237,228,0.18); letter-spacing: 0.07em; }
+    .footer-logo { font-family: 'Playfair Display', serif; font-size: 1rem; color: rgba(242,237,228,0.18); }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp { from { opacity:0; transform:translateY(28px); } to { opacity:1; transform:translateY(0); } }
+    .reveal { opacity: 0; transform: translateY(32px); transition: opacity 0.75s cubic-bezier(0.16,1,0.3,1), transform 0.75s cubic-bezier(0.16,1,0.3,1); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* RESPONSIVE */
+    @media (max-width: 960px) {
+      nav { padding: 1.25rem 1.5rem; }
+      .nav-links { display: none; }
+      .section-inner { padding: 5rem 1.5rem; }
+      .hero { padding: 8rem 1.5rem 5rem; }
+      .hero-bottom { flex-direction: column; align-items: flex-start; }
+      .hero-actions { flex-direction: row; }
+      .about-grid, .exp-layout, .contact-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .expertise-grid, .consult-grid { grid-template-columns: 1fr; }
+      .exp-sticky { position: static; }
+      .exp-row { grid-template-columns: 1fr; gap: 0.25rem; }
+      footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a class="nav-logo" href="#">Britt <span>Deming</span></a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#expertise">Expertise</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#consulting">Consulting</a></li>
+      <li><a href="#contact" class="nav-cta">Let's Talk</a></li>
+    </ul>
+  </nav>
+
+  <section class="hero">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="hero-inner">
+      <div class="hero-eyebrow"><div class="eyebrow-dot"></div>HR Technology &amp; Total Rewards Leader</div>
+      <div class="hero-name">Britt</div>
+      <div class="hero-name-line2">Deming.</div>
+      <div class="hero-bottom">
+        <p class="hero-tagline">I build <strong>people systems that scale</strong> — Workday architecture, compensation strategy, and AI-powered tools that make HR work smarter. Available for consulting engagements.</p>
+        <div class="hero-actions">
+          <a href="mailto:brittdeming96@gmail.com" class="btn btn-gold">Work With Me</a>
+          <a href="#expertise" class="btn btn-outline">See My Work</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee-section">
+    <div class="marquee-track">
+      <div class="marquee-item"><span>✦</span> Workday Administration</div>
+      <div class="marquee-item"><span>✦</span> Total Rewards Strategy</div>
+      <div class="marquee-item"><span>✦</span> AI-Powered HR Tooling</div>
+      <div class="marquee-item"><span>✦</span> Compensation Design</div>
+      <div class="marquee-item"><span>✦</span> People Systems</div>
+      <div class="marquee-item"><span>✦</span> Benefits Administration</div>
+      <div class="marquee-item"><span>✦</span> Workforce Analytics</div>
+      <div class="marquee-item"><span>✦</span> HR Technology Consulting</div>
+      <div class="marquee-item"><span>✦</span> Workday Administration</div>
+      <div class="marquee-item"><span>✦</span> Total Rewards Strategy</div>
+      <div class="marquee-item"><span>✦</span> AI-Powered HR Tooling</div>
+      <div class="marquee-item"><span>✦</span> Compensation Design</div>
+      <div class="marquee-item"><span>✦</span> People Systems</div>
+      <div class="marquee-item"><span>✦</span> Benefits Administration</div>
+      <div class="marquee-item"><span>✦</span> Workforce Analytics</div>
+      <div class="marquee-item"><span>✦</span> HR Technology Consulting</div>
+    </div>
+  </div>
+
+  <section class="about-section" id="about">
+    <div class="section-inner">
+      <div class="about-grid">
+        <div class="about-body reveal">
+          <p class="label">About Me</p>
+          <h2 class="section-title">People systems<br /><em>strategist</em> & builder</h2>
+          <p>I'm a Senior Manager specializing in <strong>Total Rewards and People Systems</strong>, with deep expertise in Workday configuration, compensation design, and the intersection of HR and technology.</p>
+          <p>My work spans end-to-end Workday ownership, salary structure design, benefits administration, and <strong>preparing organizations for IPO</strong> with the governance frameworks and systems infrastructure to support it.</p>
+          <p>I also build — from AI-powered tools that scale HR operations to custom automations that eliminate manual lift, including leading an <strong>AI Role Audit across 600+ job titles</strong>. I believe the future of HR is half strategy, half engineering.</p>
+          <a href="mailto:brittdeming96@gmail.com" class="resume-link">Request Resume →</a>
+        </div>
+        <div class="reveal">
+          <div class="stats-grid">
+            <div class="stat-box"><div class="stat-num">600<sup>+</sup></div><div class="stat-desc">Job titles audited<br />with AI tooling</div></div>
+            <div class="stat-box"><div class="stat-num">700<sup>+</sup></div><div class="stat-desc">Employees supported<br />globally</div></div>
+            <div class="stat-box"><div class="stat-num">10<sup>+</sup></div><div class="stat-desc">Years Workday<br />end-to-end ownership</div></div>
+            <div class="stat-box"><div class="stat-num">3<sup>×</sup></div><div class="stat-desc">Salary grade frameworks<br />built from scratch</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="expertise-section" id="expertise">
+    <div class="section-inner">
+      <p class="label reveal">What I Do</p>
+      <h2 class="section-title reveal">Areas of <em>expertise</em></h2>
+      <div class="expertise-grid">
+        <div class="ex-card reveal"><div class="ex-num">01</div><svg class="ex-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 7.5l3 2.25-3 2.25m4.5 0h3m-9 8.25h13.5A2.25 2.25 0 0021 18V6a2.25 2.25 0 00-2.25-2.25H5.25A2.25 2.25 0 003 6v12a2.25 2.25 0 002.25 2.25z" /></svg><h3 class="ex-title">Workday Administration</h3><p class="ex-desc">End-to-end Workday ownership including HCM configuration, business process design, reporting, integrations, and tenant management. Experienced with Studio, Extend, and Illuminate AI features.</p><div class="ex-tags"><span class="tag">HCM</span><span class="tag">Compensation</span><span class="tag">Reporting</span><span class="tag">Integrations</span><span class="tag">Studio</span></div></div>
+        <div class="ex-card reveal"><div class="ex-num">02</div><svg class="ex-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818l.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg><h3 class="ex-title">Total Rewards Strategy</h3><p class="ex-desc">Compensation framework design, salary grade architecture, market benchmarking, and incentive program strategy — built for scale, transparency, and long-term sustainability.</p><div class="ex-tags"><span class="tag">Comp Design</span><span class="tag">Payfactors</span><span class="tag">Salary Grades</span><span class="tag">Benefits</span></div></div>
+        <div class="ex-card reveal"><div class="ex-num">03</div><svg class="ex-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z" /></svg><h3 class="ex-title">HR Technology & AI</h3><p class="ex-desc">Architecting AI-powered HR tools — including large-scale role audits with Claude API integration, Power Automate workflows, and React-based internal applications.</p><div class="ex-tags"><span class="tag">Claude API</span><span class="tag">Power Automate</span><span class="tag">React</span><span class="tag">SharePoint</span></div></div>
+        <div class="ex-card reveal"><div class="ex-num">04</div><svg class="ex-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z" /></svg><h3 class="ex-title">People Operations</h3><p class="ex-desc">Scalable people ops infrastructure — performance management, career pathing frameworks, workforce analytics, and learning & development strategy.</p><div class="ex-tags"><span class="tag">Perf Mgmt</span><span class="tag">Career Pathing</span><span class="tag">Analytics</span><span class="tag">L&D</span></div></div>
+        <div class="ex-card reveal"><div class="ex-num">05</div><svg class="ex-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M7.5 14.25v2.25m3-4.5v4.5m3-6.75v6.75m3-9v9M6 20.25h12A2.25 2.25 0 0020.25 18V6A2.25 2.25 0 0018 3.75H6A2.25 2.25 0 003.75 6v12A2.25 2.25 0 006 20.25z" /></svg><h3 class="ex-title">Workforce Analytics</h3><p class="ex-desc">Executive-facing workforce reporting — headcount trends, attrition analysis, and compensation equity insights. Turning people data into board-ready narratives.</p><div class="ex-tags"><span class="tag">Exec Reporting</span><span class="tag">Excel</span><span class="tag">Chart.js</span><span class="tag">Workday Reports</span></div></div>
+        <div class="ex-card reveal"><div class="ex-num">06</div><svg class="ex-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" /></svg><h3 class="ex-title">Benefits & Compliance</h3><p class="ex-desc">Benefits program design, broker relationship management, FSA/HSA administration, multi-state compliance, and open enrollment strategy for complex workforces.</p><div class="ex-tags"><span class="tag">Benefits Design</span><span class="tag">FSA/HSA</span><span class="tag">Compliance</span><span class="tag">Broker Mgmt</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="exp-section" id="experience">
+    <div class="section-inner">
+      <div class="exp-layout">
+        <div class="exp-sticky reveal">
+          <p class="label">Career</p>
+          <h2 class="section-title">Where I've<br /><em>done the work</em></h2>
+          <p style="font-size:0.88rem;color:var(--muted);line-height:1.85;margin-top:1rem;">A progressive career building the infrastructure that makes great companies run — from systems architecture to the human strategy behind it.</p>
+        </div>
+        <div class="exp-list">
+          <div class="exp-row reveal">
+            <div class="exp-year">2022 — Present</div>
+            <div>
+              <div class="exp-role-name">Sr. Manager, Total Rewards & People Systems</div>
+              <div class="exp-company-name">Buildertrend</div>
+              <p class="exp-detail">Leading Workday administration, compensation strategy, and people systems for a ~700-person global SaaS company. Rebuilt salary grade architecture, launched AI-powered role audit tooling at scale, and own the full HR technology stack including integrations, reporting, and vendor relationships.</p>
+            </div>
+          </div>
+          <div class="exp-row reveal">
+            <div class="exp-year">Prior</div>
+            <div>
+              <div class="exp-role-name">HR & People Operations Roles</div>
+              <div class="exp-company-name">Previous Experience</div>
+              <p class="exp-detail">Progressive HR career with growing ownership of compensation, systems, and people operations across multiple organizations. Foundation in building scalable HR infrastructure and translating business needs into systems strategy.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="consulting-section" id="consulting">
+    <div class="section-inner">
+      <p class="label reveal">Consulting</p>
+      <h2 class="section-title reveal">Ways to <em>work together</em></h2>
+      <div class="consult-grid">
+        <div class="consult-card reveal">
+          <div class="consult-title">Workday Advisory</div>
+          <div class="consult-price-label">Configuration · Integrations · Optimization</div>
+          <p class="consult-desc">Strategic guidance and hands-on support for Workday HCM — from business process design to tenant configuration, reporting, and integrations.</p>
+          <ul class="consult-list">
+            <li>HCM & Compensation configuration</li>
+            <li>Integration design & troubleshooting</li>
+            <li>Reporting & dashboard builds</li>
+            <li>Workday Extend & Studio projects</li>
+          </ul>
+        </div>
+        <div class="consult-card reveal">
+          <div class="consult-title">Total Rewards Strategy</div>
+          <div class="consult-price-label">Compensation · Benchmarking · Governance</div>
+          <p class="consult-desc">End-to-end compensation framework design — from market benchmarking to salary grade architecture and the governance processes that make it stick.</p>
+          <ul class="consult-list">
+            <li>Salary structure design</li>
+            <li>Market benchmarking & analysis</li>
+            <li>Pay equity review</li>
+            <li>Comp governance frameworks</li>
+          </ul>
+        </div>
+        <div class="consult-card reveal">
+          <div class="consult-title">HR Technology & AI</div>
+          <div class="consult-price-label">Tooling · Automation · Implementation</div>
+          <p class="consult-desc">Building AI-powered HR tools, automating people ops workflows, and advising on HR tech stack strategy — with a practitioner's eye for what actually works.</p>
+          <ul class="consult-list">
+            <li>AI tool design & implementation</li>
+            <li>Power Automate workflows</li>
+            <li>HR tech stack advisory</li>
+            <li>Process automation strategy</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact-section" id="contact">
+    <div class="section-inner">
+      <div class="contact-inner">
+        <div class="reveal">
+          <p class="label">Get in Touch</p>
+          <h2 class="contact-heading">Let's build<br />something <em>great</em></h2>
+          <p class="contact-sub">Have a Workday challenge, comp project, or HR tech initiative? I'd love to hear about it. Reach out directly or connect on LinkedIn.</p>
+          <a href="mailto:brittdeming96@gmail.com" class="btn btn-gold">Send a Message</a>
+        </div>
+        <div class="contact-links reveal">
+          <a href="mailto:brittdeming96@gmail.com" class="c-link">
+            <div class="c-link-left"><span class="c-link-label">Email</span><span class="c-link-value">brittdeming96@gmail.com</span></div>
+            <span class="c-arrow">↗</span>
+          </a>
+          <a href="https://linkedin.com/in/brittanydeming" target="_blank" rel="noopener" class="c-link">
+            <div class="c-link-left"><span class="c-link-label">LinkedIn</span><span class="c-link-value">linkedin.com/in/brittanydeming</span></div>
+            <span class="c-arrow">↗</span>
+          </a>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 Britt Deming. All rights reserved.</p>
+    <span class="footer-logo">BD</span>
+    <p>brittdeming.com</p>
+  </footer>
+
+  <script>
+    const reveals = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const parent = entry.target.closest('.expertise-grid, .consult-grid, .stats-grid');
+          const delay = parent ? Array.from(parent.children).indexOf(entry.target) * 90 : 0;
+          setTimeout(() => entry.target.classList.add('visible'), delay);
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08 });
+    reveals.forEach(el => io.observe(el));
+  </script>
+</body>
+</html>
